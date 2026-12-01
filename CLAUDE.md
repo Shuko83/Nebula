@@ -1095,19 +1095,34 @@ règle change. L'essentiel :
 
 ## Process
 
-Chaque travail suit le cycle issue → branche → PR, sur `Shuko83/AppForge`, avec la CLI `gh`. Rien n'est commité ni
+Chaque travail suit le cycle issue → branche → PR, sur `Shuko83/Nebula`, avec la CLI `gh`. Rien n'est commité ni
 poussé directement sur `main`.
 
 1. **Issue** : une par travail. Claude la rédige à partir de la demande (contexte, comportement attendu, critères
    d'acceptation) et la fait valider avant de la créer ; ou il part d'une issue existante.
-2. **Branche** : depuis un `main` à jour (`git fetch`, puis fast-forward), nommée `feat/<n°>-<nom-court>`,
-   `fix/<n°>-…`, `docs/<n°>-…` ou `refactor/<n°>-…`.
+2. **Branche** : depuis `origin/main` (`git fetch`, puis `git switch --no-track -c <branche> origin/main`), jamais
+   depuis le `main` local, qui peut être en retard ou ailleurs ; nommée `feat/<n°>-<nom-court>`, `fix/<n°>-…`,
+   `docs/<n°>-…` ou `refactor/<n°>-…`.
 3. **Travail** : code, vérification, puis commits selon les conventions ci-dessus, qui citent l'issue (`#<n°>`) dans
    leur corps.
-4. **PR** : push de la branche, puis PR vers `main` avec `Closes #<n°>`, un résumé, ce qui a été vérifié et ce qui ne
-   l'a pas été. La CI compile chaque PR.
-5. **Revue** : les corrections demandées vont sur la même branche.
-6. **Fusion** : par l'utilisateur, en rebase. Ensuite, suppression de la branche et `main` local remis à jour.
+4. **PR** : push de la branche (`git push -u origin <branche>`), puis PR vers `main` avec `Closes #<n°>`, un résumé, ce
+   qui a été vérifié et ce qui ne l'a pas été. La CI compile chaque PR. Claude libère ensuite la branche : tout est
+   commité et poussé, puis `git switch --detach` dans son worktree (Git refuse d'ouvrir une branche à deux endroits).
+   L'utilisateur la voit dans le dépôt principal par `git switch <branche>`, puis `git pull` si elle y était déjà, sans
+   toucher à `main`.
+5. **Revue** : les corrections demandées vont sur la même branche, le worktree restant détaché. Claude fait
+   `git fetch`, puis repart (`git switch --detach <commit>`) du dernier état de la branche, la locale ou
+   `origin/<branche>`, celle qui contient l'autre : les commits de l'utilisateur, même non poussés, sont gardés ; si
+   les deux ont divergé, il fusionne l'une dans l'autre. Il pousse par `git push origin HEAD:<branche>`, que
+   l'utilisateur récupère par `git pull`. Il ne touche pas aux fichiers du dépôt principal, ni à la branche locale.
+6. **Fusion** : par l'utilisateur, par « Create a merge commit », la seule méthode que permet le ruleset de `main` :
+   elle garde les commits de la branche, que « Rebase and merge » et « Squash and merge » refont. GitHub supprime la
+   branche ; `git switch main` puis `git pull` remettent le `main` local à jour, sans rebase, même s'il était sur un
+   commit poussé de la branche, tant qu'il n'a pas de commits à lui. `git log --first-parent` montre `main` PR par PR.
+
+Une branche poussée n'est jamais réécrite : ni rebase, ni amend, ni push forcé. Une PR en retard sur `main`, sans
+conflit, se fusionne telle quelle. En conflit avec `main`, c'est Claude qui fusionne `origin/main` dans la branche
+(`git merge origin/main`), refait les vérifications et pousse.
 
 Créer l'issue une fois validée, pousser la branche et ouvrir la PR font partie du cycle : Claude n'a pas à redemander.
 Il ne fusionne jamais sans qu'on le lui demande.
@@ -1120,9 +1135,9 @@ issue, un commit ou un push sur `main`, une fusion sans PR, ou une demande sans 
 1. Une PR passe `project(Nebula VERSION x.y.z)` et les `find_package(Nebula x.y …)` du README et de `docs/wiki/` à la
    nouvelle version, ajoute `docs/release-notes/<x.y.z>.md`, en anglais puis en français, et la section de la version en tête
    de `CHANGELOG.md`, avec son lien.
-2. Une fois la PR fusionnée, le tag `<x.y.z>`, les trois nombres de la version sans préfixe `v`, est posé sur ce
-   commit de `main` et poussé, à la demande de l'utilisateur. `release.yml` compile alors en Release, refuse un tag
-   qui n'est pas la version du projet, installe le paquet, y ajoute les licences et le README, et publie la release
-   GitHub avec le zip et ces notes.
+2. Une fois la PR fusionnée, le tag `<x.y.z>`, les trois nombres de la version sans préfixe `v`, est posé sur son
+   commit de fusion dans `main` et poussé, à la demande de l'utilisateur. `release.yml` compile alors en Release,
+   refuse un tag qui n'est pas la version du projet, installe le paquet, y ajoute les licences et le README, et publie
+   la release GitHub avec le zip et ces notes.
 3. Un tag ne se déplace pas. Si c'est le workflow du tag qui est en cause, il se corrige par une PR puis se relance à
    la main depuis `main` (`workflow_dispatch`, entrée `tag`), qui compile le commit du tag avec le fichier corrigé.
