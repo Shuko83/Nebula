@@ -164,7 +164,10 @@ Décrits dans [docs/testing.md](docs/testing.md). L'essentiel :
 - Commits en français, préfixés : `feat(NebulaStudio): …`, `fix(NebulaStudio): …`, `refactor: …`, `docs: …`, `build: …`,
   `test: …`. Le titre commence par une majuscule et dit ce qui change ; le corps dit pourquoi et cite l'issue.
 - Une branche par issue, `feat/<n°>-<nom-court>` et de même pour `fix`, `docs`, `refactor` ; une PR vers `main`,
-  fusionnée en rebase. Rien ne va directement sur `main`.
+  fusionnée par un commit de fusion (« Create a merge commit »), qui garde ses commits. Rien ne va directement sur
+  `main`.
+- Une branche poussée n'est jamais réécrite : ni rebase, ni amend, ni push forcé. Un conflit avec `main` se règle en
+  fusionnant `origin/main` dans la branche.
 - Toute fonctionnalité visible est décrite dans le README dans la même PR, et dans la page du wiki
   ([docs/wiki](docs/wiki/), en anglais) qui en parle quand elle change ce que celle-ci dit : un raccourci, une étape
   d'un tutoriel, une option.
