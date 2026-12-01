@@ -50,6 +50,10 @@ Shift+drag from it to bind another interface through it</source>
         <translation>Glissez depuis le point de chacune vers une interface de son type fournie par un autre composant</translation>
     </message>
     <message>
+        <source>Misses what could not be restored:</source>
+        <translation>Il y manque ce qui n'a pas pu être restauré :</translation>
+    </message>
+    <message>
         <source>Stargate</source>
         <translation>Stargate</translation>
     </message>
@@ -624,6 +628,14 @@ Do you want to save it to %2? Each of its instances is read again from it then.<
         <translation>Enregistrer la galaxie</translation>
     </message>
     <message>
+        <source>%1 was placed without what could not be restored of its file:
+%2
+Saving it writes %3 without it, and each of its instances is read again from it then.</source>
+        <translation>%1 a été posée sans ce qui n'a pas pu être restauré de son fichier :
+%2
+L'enregistrer l'écrit dans %3 sans cela. Chacune de ses instances est alors relue depuis ce fichier.</translation>
+    </message>
+    <message>
         <source>%1 is saved: its instances have what it holds now</source>
         <translation>%1 est enregistrée : ses instances ont maintenant ce qu'elle contient</translation>
     </message>
@@ -705,10 +717,12 @@ Do you want to save it to %2? Each of its instances is read again from it then.<
 <context>
     <name>GalaxyViewer</name>
     <message>
-        <source>This galaxy cannot be loaded: NebulaStudio does not know these plugins of it.
+        <source>NebulaStudio does not know these plugins of this galaxy: their components are left out when it is opened or placed.
 %1
 Open them with Open plugin... in the Plugins tab, or give their directory to NebulaStudio with --plugin-dir.</source>
-        <translation>Cette galaxie ne peut pas être chargée : NebulaStudio ne connaît pas ces plugins dont elle a besoin.\n%1\nOuvrez-les avec Ouvrir un plugin... dans l'onglet Plugins, ou donnez leur dossier à NebulaStudio avec --plugin-dir.</translation>
+        <translation>NebulaStudio ne connaît pas ces plugins dont cette galaxie a besoin : leurs composants sont laissés de côté quand elle est ouverte ou posée.
+%1
+Ouvrez-les avec Ouvrir un plugin... dans l'onglet Plugins, ou donnez leur dossier à NebulaStudio avec --plugin-dir.</translation>
     </message>
     <message>
         <source>This galaxy cannot be loaded: its file cannot be read.
@@ -1039,8 +1053,16 @@ Do you want to unload it?</source>
         <translation>Ajoutez un composant qui fournit un %1, puis glissez du point de %2 vers le point de son %1</translation>
     </message>
     <message>
-        <source>Every component of the application has the interfaces it needs</source>
-        <translation>Chaque composant de l'application a les interfaces dont il a besoin</translation>
+        <source>Every component of the application has the interfaces it needs, and every galaxy what its file holds</source>
+        <translation>Chaque composant de l'application a les interfaces dont il a besoin, et chaque galaxie ce que son fichier contient</translation>
+    </message>
+    <message>
+        <source>Make what it misses known, a plugin say, then open the project again; or open the galaxy to mend it, and save it: what it misses is left out of its file</source>
+        <translation>Faites connaître à NebulaStudio ce qui lui manque, un plugin par exemple, puis rouvrez le projet ; ou ouvrez la galaxie pour la réparer, puis enregistrez-la : ce qui lui manque n'est alors plus dans son fichier</translation>
+    </message>
+    <message>
+        <source>%1: the galaxy is placed without it</source>
+        <translation>%1 : la galaxie est posée sans cela</translation>
     </message>
     <message>
         <source>%1 (%2) is bound to nothing</source>
